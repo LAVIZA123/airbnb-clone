@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: arcfront-airbnb-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    disk:
+      name: airbnb-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: ARCFRONT Airbnb Clone API
+      - key: API_V1_PREFIX
+        value: /api/v1
+      - key: DATABASE_URL
+        value: sqlite:////var/data/airbnb.db
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false

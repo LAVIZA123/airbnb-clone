@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #ffffff;
+  --text-primary: #222222;
+  --text-secondary: #717171;
+  --airbnb-red: #ff385c;
+  --border-light: #ebebeb;
+  --border-control: #dddddd;
+}
+
+html,
+body {
+  background-color: #ffffff;
+  color: #222222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Hide scrollbars cleanly for horizontal category rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.airbnb-map-marker-wrapper {
+  background: transparent;
+  border: none;
+}
